@@ -1,0 +1,26 @@
+.enhanced .daily{margin:14px 0 20px;position:relative;overflow:hidden;border-radius:14px;color:white}
+.enhanced .daily img{width:100%;height:218px;object-fit:cover}
+.daily>div{position:absolute;inset:auto 0 0;padding:42px 16px 14px;background:linear-gradient(transparent,#000d)}
+.daily h3{margin:4px 0;font-size:35px}
+.enhanced .meter{margin:12px 0}
+.enhanced .item{padding:10px 0}
+.enhanced .tabs button{min-width:54px}
+.enhanced .tabs .red svg{fill:#e1251b18}
+.enhanced .voice{display:flex;gap:10px;margin:12px 0 24px}
+.voice button,.return{padding:8px 14px;border-radius:24px;font-size:13px;background:#eeeae4}
+.enhanced blockquote{margin:12px 0 24px;font-size:24px}
+.enhanced .return{margin-bottom:18px}
+.shelf{display:flex;align-items:center;gap:18px;padding:14px;background:#ede9e1;border-radius:12px;margin:10px 0 22px}
+.shelf img{width:38%;border-radius:6px}
+.shelf h3{margin:7px 0}
+.midnight{background:#171719;color:#fdfbf7;--line:#ffffff32}
+.midnight p,.midnight .note p{color:#d2cfcd}
+.midnight .top img{filter:brightness(0) invert(1)}
+.midnight .avatar,.midnight .voice button,.midnight .return,.midnight .circle,.midnight .shelf{background:#343435}
+.midnight .red{color:#ff786c}
+.midnight mark{background:#702820;color:white}
+.midnight .meter{background:#424244}
+.enhanced .note{padding:14px 0}
+.enhanced .content:focus{outline:none}
+.appwrap .enhanced{height:min(808px,calc(100dvh - 128px));min-height:570px}
+@media(max-width:550px){.appwrap .enhanced{height:calc(100dvh - 54px);min-height:380px}.enhanced input{font-size:16px}}

@@ -1,0 +1,36 @@
+.campaign{position:relative;overflow:hidden}
+.campaign .photo{position:absolute;inset:0;object-position:46% center}
+.campaign .row{position:absolute;bottom:18px;left:20px;right:20px;color:white}
+.campaign small,.campaign button{background:#0d0d0eed;padding:10px 14px;border-radius:5px}
+.campaign button{font:24px/1 Arial}
+.campaign button:hover{background:var(--red);color:white}
+.site .hero{min-height:min(46vw,895px)}
+.site .hero .copy{padding-block:50px}
+.facts{width:100%;font-size:14px}
+.facts div{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:12px 0}
+.site article+article{border-left:1px solid var(--line)}
+.site article h3{margin:42px 0 14px}
+.site article{padding-bottom:5vw}
+.invite{padding:clamp(54px,7vw,124px) 6%;text-align:center;background:radial-gradient(ellipse at top,#1b1a19,#0d0d0e 75%)}
+.invite .tag{justify-content:center;letter-spacing:.19em;color:#c8c5bf}
+.invite i{width:9px;height:9px;background:var(--red)}
+.invite h2{font:normal clamp(38px,5.6vw,104px)/1.03 Georgia,serif;margin:32px auto;letter-spacing:-.05em}
+.invite>p{font:italic clamp(17px,1.7vw,28px)/1.4 Georgia,serif;max-width:none}
+#wait{max-width:780px;margin:60px auto 0;text-align:left}
+#wait label{display:flex;gap:12px;align-items:baseline;color:#d3d1cf;margin:20px 0;font-size:15px}
+#wait label:nth-child(-n+3){display:block;font:12px 'Geist Mono',monospace;text-transform:uppercase;letter-spacing:.18em;margin:34px 0}
+#wait label span:first-child{opacity:.72;letter-spacing:0}
+#wait input:not([type=checkbox]){display:block;border:none;border-bottom:1px solid #ffffff47;background:transparent;width:100%;padding:12px 2px;color:white;font:22px Geist}
+#wait input:focus-visible{outline:1px solid var(--red)}
+#wait input[type=checkbox]{accent-color:var(--red);width:17px;height:17px;flex:none;margin:0;transform:translateY(3px)}
+#wait a{text-decoration:underline}
+#wait button{margin:42px 0 14px;width:100%;justify-content:space-between;border-radius:2px;font:14px 'Geist Mono';letter-spacing:.12em;text-transform:uppercase;padding:20px 24px}
+#wait p,#review p{font-size:14px;max-width:none}
+#review{border:none;background:var(--paper);color:var(--ink);border-radius:14px;width:min(92%,490px);padding:26px}
+#review::backdrop{background:#000a}
+#review h3,#review p,#review .cta,#review textarea{margin:12px 0}
+#review .cta,#review textarea{width:100%}
+#review textarea{font:15px/1.35 Geist;height:164px;padding:10px;border:1px solid var(--line)}
+#dismiss{font-size:28px}
+#status{font-size:14px}
+@media(max-width:780px){.campaign{aspect-ratio:1.1}.site article+article{border-left:0;border-top:1px solid var(--line)}.site article h3{margin-top:20px}.invite h2{font-size:8.4vw}.site .bar .cta{font-size:13px;gap:8px;padding:12px}.site .bar{gap:8px}.site .hero .copy{padding-block:35px}}

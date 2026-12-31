@@ -1,26 +1,22 @@
+import {website,modal,waitlist} from './site.mjs'
+import {demo} from './public/app/demo.mjs'
 import fs from 'node:fs'
 import {screen} from './public/app/screens.mjs'
 const write=(f,t)=>fs.writeFileSync('public/'+f,t)
 const read=f=>fs.readFileSync('public/'+f,'utf8')
 const logo='<img class="logo" alt="Lettes" src="/logo.svg">'
 const photo='<img class="photo" src="/book.webp" alt="Concept edition of Romeo and Juliet in red cloth">'
-const join='<a class="cta" href="https://lettescompany.com/#partecipa">Join Lettes <span class="arrow">↗</span></a>'
-const open='<a class="cta hot" href="/app/">Try the app <span class="arrow">→</span></a>'
 const guide='https://lettes-brand-guide.vercel.app/'
 const web='https://lettes-reading-club.vercel.app/'
 const dots='<span class="dots"></span>'
 const meta=(x,y)=>'<div class="meta rule">'+x+'<div class="hatch"></div>'+y+'</div>'
 const head=t=>'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Lettes — '+t+'</title><link rel="icon" href="/mark-red.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app/app.css"><body>'
 const footer='<div class="foot rule">'+logo+'<span>Independent design concept</span><a class="link" href="'+guide+'">Brand guidelines ↗</a></div>'
-const landing=`<div class="shell"><header class="bar"><a href="/">${logo}</a><nav><a href="#edition">The edition</a><a href="#app">Reading app</a><a href="#faq">FAQ</a></nav>${join}</header>
-<div class="split hero rule" id="edition"><div class="copy"><div class="tag">${dots} Lettes reading club</div><h1>Read the book.<br>Meet the club<span class="red">.</span></h1><p>Start with a hardcover of Romeo &amp; Juliet. Open Lettes to see what other readers wrote beside your favourite lines.</p><div class="actions">${open}<a class="link" href="#app">How it works ↓</a></div></div>${photo}</div>
-${meta('01　 /　 Romeo &amp; Juliet','Hardcover　 ·　 EN / IT')}
-<section id="app" class="split dark rule"><div class="stage dotted">${screen(0)}</div><div class="copy"><small>02　 /　 Reading app</small><h2>Pick up where the page ends<span class="red">.</span></h2><p>Follow the club’s 14-day reading plan. Today’s scene takes you to Juliet’s balcony.</p><p>Save a line, tap the notes to see how someone else read it, then leave your own take.</p><a class="cta" href="/app/#read">Read the scene →</a></div></section>
-<div class="split rule"><div class="copy"><small>03　 /　 Founding members</small><h2>Save your seat<span class="red">.</span></h2><p>Help shape the reading club with Sara Luz and the first Lettes readers.</p>${join}</div>
-<div class="faq" id="faq"><details open><summary>Can I try it first?</summary><p>Yes. The demo includes three passages and a fictional club discussion. Your notes and saved lines stay in this browser.</p></details><details><summary>Which languages are available?</summary><p>The hardcover is available in English and Italian. This sample is in English.</p></details><details><summary>Where do I join?</summary><p>Join Lettes takes you to the official website for founding membership. This preview doesn’t collect registrations.</p></details></div></div>${footer}</div>`
-write('index.html',head('Reading Club')+landing+'<script src="/preview.js"></script></body></html>')
-write('preview.js',`document.querySelectorAll('.stage button').forEach(b=>b.onclick=()=>location.href='/app/#'+['today','read','club','saved'][b.dataset.action])`)
-write('app/index.html',head('Reader demo')+'<div class="dark dotted"><div class="bar appbar"><a href="/"><img class="logo" src="/logo-light.svg" alt="Lettes"></a><a href="/">Exit demo ×</a></div><main class="appwrap"></main></div><script type="module" src="/app/app.mjs"></script></body></html>')
+const landing=website({logo,dots,photo,meta,footer})
+const extra='<link rel="stylesheet" href="/site.css"><link rel="stylesheet" href="/app/extra.css">'
+const reader='<script type="module" src="/app/app.mjs"></script>'
+write('index.html',head('Reading Club')+extra+landing+modal+'<script src="/site.js"></script>'+reader+'</body></html>')
+write('app/index.html',head('Reader demo')+extra+'<div class="dark dotted"><div class="bar appbar"><a href="/"><img class="logo" src="/logo-light.svg" alt="Lettes"></a><a href="/">Exit demo ×</a></div><main class="appwrap" data-demo></main></div><script type="module" src="/app/app.mjs"></script></body></html>')
 const names=['Foundation','Marks','Color palette','Typography','Tone of voice','Graphic language','Applications','Exports']
 const id=i=>names[i].toLowerCase().replaceAll(' ','-')
 const title=(i,t)=>'<section id="'+id(i)+'"><div class="rule gtitle"><small>0'+(i+1)+'　 /　 '+names[i]+'</small><h2>'+t+'</h2></div>'
@@ -44,7 +40,7 @@ const top=`<header class="bar"><a href="#foundation">${logo}</a><small class="hi
 write('brand/index.html',head('Brand Guidelines')+'<div class="shell guide">'+top+parts.join('')+'<div class="foot rule">'+logo+'<a href="'+web+'">View website ↗</a></div></div><output id="toast"></output><script src="/brand/guide.js"></script></body></html>')
 if(process.argv.includes('--figma')){
 let frame=(name,html,w=1440)=>'<div class="artboard" aria-label="'+name+'" style="width:'+w+'px;background:#fdfbf7">'+html+'</div>'
-let html=head('Design boards').replace(/<link[^>]+>/g,'')+'<style>'+read('style.css')+read('app/app.css')+'.shell{margin:0 auto}.guide nav{position:static}.phone{box-sizing:border-box}</style>'+parts.map((p,i)=>frame(names[i],'<div class="shell guide">'+(i===0?top:'')+p+'</div>')).join('')+frame('Website',landing)+[0,1,2,3].map(n=>frame(['Today','Read','Club','Saved'][n],screen(n,0,[0]),364)).join('')+'</body></html>'
+let html=head('Design boards').replace(/<link[^>]+>/g,'')+'<style>'+read('style.css')+read('app/app.css')+read('site.css')+read('app/extra.css')+'.shell{margin:0 auto}.guide nav{position:static}.phone{box-sizing:border-box}</style>'+frame('Waitlist',waitlist,1100)+frame('Website',landing)+[0,1,2,3].map(n=>frame(['Today','Read','Club','Saved'][n],demo(n,0,[0]),364)).join('')+frame('Night',demo(1,1,[],[],false,true),364)+frame('Review',modal.replace('<dialog','<dialog open style="position:static;margin:0"'),500)+'</body></html>'
 html=html.replace(/\/(\w[\w-]*\.(svg|webp|woff2))/g,(_,f,ext)=>'data:'+({svg:'image/svg+xml',webp:'image/webp',woff2:'font/woff2'})[ext]+';base64,'+fs.readFileSync('public/'+f).toString('base64'))
 fs.writeFileSync('/tmp/lettes-frames.html',html)
 }
