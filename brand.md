@@ -1,7 +1,7 @@
-# Lettes · The shared margin
+# Lettes · Edition 01
 
-Independent concept for a reading club. The two lobes suggest two readers bending over the same page. The mark and outlined lettering are provisional interpretations of the Anymark preview. Confirm rights and replace with licensed masters before commercial use.
+Use the original Lettes Red #E1251B for the heart, primary action and selected state. Set Ink #0D0D0E on Paper #FDFBF7. Keep three equal dots for a pause between chapters.
 
-Use ink #192750 on paper #FDF9EE. Reserve Verona #3456AC for emphasis and mist #DCE4F6 for annotations. Reverse ink and paper for night reading. Avoid gradients over text.
+Open UI fonts: Overused Grotesk Semibold for titles, Geist for UI, Geist Mono for metadata. Georgia for the play.
 
-Instrument Serif regular and italic for titles, DM Sans for navigation and instructions. Invite a response to a specific line. Keep the speaker, scene and context visible. See public/brand for specifications.
+Independent proposal. The provisional heart and lettering interpret an Anymark preview. Verify rights and replace with licensed masters before commercial production. The book is an AI-generated concept mockup.

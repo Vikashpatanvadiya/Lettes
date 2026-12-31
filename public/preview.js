@@ -1,0 +1,1 @@
+document.querySelectorAll('.stage button').forEach(b=>b.onclick=()=>location.href='/app/#'+['today','read','club','saved'][b.dataset.action])
