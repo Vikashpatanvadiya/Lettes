@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Lettes — A shared reading club</title><meta name="description" content="Read a scene from Romeo and Juliet and join the conversation in this independent Lettes concept."><link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+<header><a href="/"><img class="lock" src="/logo.svg" alt="Lettes"></a><nav id="links"><a href="#how">How it works</a><a href="#edition">First edition</a><a href="#faq">FAQ</a><a href="https://lettes-brand-guide.vercel.app/">Brand guide</a></nav><a class="btn" href="https://lettescompany.com/#partecipa">Join the waitlist <span>↗</span></a><button id="menu" aria-expanded="false" aria-label="Menu">☰</button></header>
+<main>
+<div class="hero">
+<img class="art" src="/verona.webp" alt="Two readers on a hillside overlooking Verona">
+<div class="ornament"><svg width="42" height="34" viewBox="0 0 42 34" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M21 30Q15 24 1 27V7L5 7M21 30Q27 24 41 27V7H37M21 28Q16 22 5 22V3Q15 3 21 9Q27 3 37 3V22Q26 22 21 28V9"/></svg></div>
+<h1>Better read <em>together.</em></h1>
+<p>Read the same book, share notes in the margins, and<br> meet other readers along the way.</p>
+<button class="btn try">Try a scene <span>→</span></button>
+</div>
+<section id="how"><small>How it works</small><h2>One book, <em>many voices.</em></h2>
+<div class="steps"><article><small>01 / Read</small><h3>Find your place</h3><p>Open the day’s pages whenever you have a quiet moment. Everyone follows the same 14-day reading plan.</p></article><article><small>02 / Annotate</small><h3>Leave a thought</h3><p>Choose a line that stays with you. Write a note and see what others noticed in the same passage.</p></article><article><small>03 / Discuss</small><h3>Come together</h3><p>Bring a question to a live discussion. Hear how the story landed for someone else.</p></article></div></section>
+<section id="edition"><div class="cover"><small>William Shakespeare</small><h3>Romeo<br><em>&amp; Juliet</em></h3><img src="/mark.svg" width="9%" alt="Lettes"></div><div><small>First edition &nbsp; / &nbsp; 14 days</small><h2>Romeo <em>&amp; Juliet</em></h2><p>Two families, a masked ball and a secret wedding. For our first shared read, we’re going to Verona with William Shakespeare.</p><p>Step into the balcony scene and see what other readers picked up between the lines.</p><button class="btn try">Try a scene <span>→</span></button></div></section>
+<section id="faq"><small>FAQ</small><h2>Before you <em>begin.</em></h2>
+<details><summary>Can I try it without an account?</summary><p>Yes. Open the sample scene and add a note. The other readers are fictional and your notes stay in this tab until you refresh.</p></details>
+<details><summary>Is joining the waitlist free?</summary><p>Yes. <a href="https://lettescompany.com/#partecipa"><u>Visit Lettes ↗</u></a> to register your interest and check the latest details.</p></details>
+<details><summary>Do I need my own copy?</summary><p>The sample includes all the lines you need. You can read them here on your phone or computer.</p></details></section>
+</main><footer><img class="lock" src="/logo.svg" alt="Lettes"><span>Independent design concept</span><a href="https://lettes-brand-guide.vercel.app/">Explore the brand guide ↗</a></footer>
+<dialog aria-labelledby="scene"><div class="row"><small>Romeo &amp; Juliet · Act II, Scene II</small><button id="close" aria-label="Close reader">×</button></div><h3 id="scene">The balcony scene</h3>
+<div class="row"><button id="prev" aria-label="Previous passage">←</button><small id="page"></small><button id="next" aria-label="Next passage">→</button></div>
+<blockquote></blockquote><small>In the margins · Sample discussion</small><div id="notes" aria-live="polite"></div><form><textarea required maxlength="320" aria-label="Your note" placeholder="What do you notice?"></textarea><div class="row"><span>Only in this tab</span><button class="btn">Add note</button></div></form><p><a href="https://lettescompany.com/#partecipa">Join the waitlist ↗</a></p></dialog>
+<script>
+const $=s=>document.querySelector(s),dialog=$('dialog'),field=$('textarea')
+function menu(open){$('#links').classList.toggle('open',open);$('#menu').setAttribute('aria-expanded',open)}
+$('#menu').onclick=()=>menu(!$('#links').classList.contains('open'))
+$('#links').onclick=()=>menu(false)
+document.querySelectorAll('.try').forEach(b=>b.onclick=()=>dialog.showModal())
+$('#close').onclick=()=>dialog.close()
+const passages=[
+['Romeo','But, soft! what light through yonder window breaks? It is the east, and Juliet is the sun.','Elena · I love that he starts with a question, then invents a whole sunrise to answer it.'],
+['Juliet','O Romeo, Romeo! wherefore art thou Romeo? Deny thy father and refuse thy name.','Luca · She’s asking why he has that name. How much does she already know about him?'],
+['Juliet','What’s in a name? That which we call a rose by any other name would smell as sweet.','Mia · The rose stays the same. Would their families ever see it that way?']]
+let i=0,drafts=['','','']
+function render(){
+const [speaker,quote,...notes]=passages[i]
+$('#page').textContent=speaker+' · '+(i+1)+' / 3'
+$('blockquote').textContent='“'+quote+'”'
+$('#notes').replaceChildren(...notes.map(t=>{let d=document.createElement('div');d.className='note';d.textContent=t;return d}))
+field.value=drafts[i]
+}
+function turn(n){drafts[i]=field.value;i=(i+n+3)%3;render();dialog.scrollTop=0}
+$('#prev').onclick=()=>turn(-1)
+$('#next').onclick=()=>turn(1)
+$('form').onsubmit=e=>{e.preventDefault();if(field.value.trim()){passages[i].push('You · '+field.value.trim());drafts[i]='';render();field.focus()}}
+render()
+</script></html>
